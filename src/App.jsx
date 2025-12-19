@@ -10,6 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 function App() {
   // --- State ---
   const [text, setText] = useState("");
+  const [isCopied, setIsCopied] = useState(false);
   const [pairs, setPairs] = useState(() => {
     try {
       const saved = localStorage.getItem("pii-hider-pairs");
@@ -58,6 +59,16 @@ function App() {
     });
 
     setText(currentText);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
   };
 
   return (
@@ -134,7 +145,16 @@ function App() {
 
       {/* Main Content: Text Area */}
       <div className="main-content">
-        <h2>Content</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2>Content</h2>
+          <button 
+            className={`btn-secondary copy-btn ${isCopied ? 'copied' : ''}`} 
+            onClick={handleCopy}
+            disabled={!text}
+          >
+            {isCopied ? '✓ Copied!' : 'Copy Text'}
+          </button>
+        </div>
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}

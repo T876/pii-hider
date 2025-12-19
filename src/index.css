@@ -246,3 +246,21 @@ button {
     min-height: 50vh;
   }
 }
+
+.copy-btn {
+  font-size: 0.85rem;
+  padding: 0.4em 0.8em;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.copy-btn.copied {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border-color: #10b981;
+}
+
+.copy-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
